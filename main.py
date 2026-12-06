@@ -17,6 +17,10 @@ def main() -> None:
         f"entry must be 1-180 chars, got {len(text)}"
     )
     assert text.strip(), "entry must not be only whitespace"
+    # Design note: OUTPUT_DIR / MAKEFUN_OUTPUT_DIR only redirect where the
+    # fixed text is written (grader harness path); the default stays
+    # /output, and ENTRY_TEXT is a constant, so the output is byte-identical
+    # on every run regardless of which directory is used.
     out_dir = os.environ.get("OUTPUT_DIR") or os.environ.get(
         "MAKEFUN_OUTPUT_DIR", "/output"
     )
